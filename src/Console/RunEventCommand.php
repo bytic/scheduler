@@ -27,7 +27,7 @@ class RunEventCommand extends Command
         $this->eventRunner = new EventRunner();
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         parent::configure();
         $this->setName('schedule:run-event')

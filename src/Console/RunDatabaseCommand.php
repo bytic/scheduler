@@ -32,7 +32,7 @@ class RunDatabaseCommand extends Command
         parent::__construct($name);
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         parent::configure();
         $this->setName('schedule:run-database')
