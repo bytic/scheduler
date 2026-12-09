@@ -15,7 +15,7 @@ class PublishCommand extends Command
 {
     public const NAME = 'scheduler:register';
 
-    protected function configure()
+    protected function configure(): void
     {
         parent::configure();
         $this->setName(self::NAME);
