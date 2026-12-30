@@ -52,6 +52,17 @@ class CacheLoaderTest extends AbstractTest
         $result = CacheLoader::loadEvents($scheduler);
         self::assertTrue($result);
 
-        static::assertEquals($scheduler1->getEvents(), $scheduler->getEvents());
+        // PHPUnit cannot compare events with closures
+        $describe = static fn (Event $event) => [
+            $event->getIdentifier(),
+            $event->getCommand(),
+            $event->getExpression(),
+            $event->getDriver(),
+        ];
+        static::assertNotEmpty($scheduler->getEvents()->all());
+        static::assertSame(
+            array_map($describe, $scheduler1->getEvents()->all()),
+            array_map($describe, $scheduler->getEvents()->all())
+        );
     }
 }

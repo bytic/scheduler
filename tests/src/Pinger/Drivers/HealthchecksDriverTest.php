@@ -33,6 +33,7 @@ class HealthchecksDriverTest extends AbstractTest
     /**
      * @dataProvider data_ping_append_url
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('data_ping_append_url')]
     public function test_ping_append_url($urlEnd, $options)
     {
         /** @var HealthchecksDriver|Mock $driver */
@@ -47,7 +48,7 @@ class HealthchecksDriverTest extends AbstractTest
     /**
      * @return array
      */
-    public function data_ping_append_url(): array
+    public static function data_ping_append_url(): array
     {
         return [
             ['', []],
