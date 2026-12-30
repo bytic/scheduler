@@ -7,6 +7,7 @@ use Bytic\Scheduler\Console\ListCommand;
 use Bytic\Scheduler\Console\PublishCommand;
 use Bytic\Scheduler\Console\RunDatabaseCommand;
 use Bytic\Scheduler\Console\RunEventCommand;
+use Bytic\Scheduler\Console\WorkCommand;
 use Bytic\Scheduler\Drivers\CrontabDriver;
 use Bytic\Scheduler\Drivers\DatabaseDriver;
 use Bytic\Scheduler\Utility\PackageConfig;
@@ -73,7 +74,8 @@ class SchedulerServiceProvider extends BaseBootableServiceProvider
             ListCommand::class,
             PublishCommand::class,
             RunEventCommand::class,
-            RunDatabaseCommand::class
+            RunDatabaseCommand::class,
+            WorkCommand::class
         );
     }
 

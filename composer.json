@@ -39,7 +39,16 @@
     "bytic/dotenv": "^4.0",
     "bytic/phpqatools": "^1.0",
     "nyholm/psr7": "^1.1",
-    "php-http/mock-client": "^1.0"
+    "php-http/mock-client": "^1.0",
+    "dragonmantank/cron-expression": "^3.0",
+    "symfony/event-dispatcher": "^6.4 || ^7.0 || ^8.0",
+    "symfony/messenger": "^6.4 || ^7.0 || ^8.0",
+    "symfony/scheduler": "^6.4 || ^7.0 || ^8.0"
+  },
+  "suggest": {
+    "dragonmantank/cron-expression": "Needed by the driver \"symfony\"",
+    "symfony/messenger": "Needed by the driver \"symfony\"",
+    "symfony/scheduler": "To run events with a worker of Symfony Scheduler (driver \"symfony\")"
   },
   "minimum-stability": "dev",
   "prefer-stable": true,

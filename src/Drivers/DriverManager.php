@@ -15,6 +15,7 @@ class DriverManager
         'crontab' => CrontabDriver::class,
         'database' => DatabaseDriver::class,
         'internal' => InternalDriver::class,
+        'symfony' => SymfonyDriver::class,
     ];
 
     protected static $instances = [

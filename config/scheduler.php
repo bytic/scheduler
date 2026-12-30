@@ -16,7 +16,7 @@ return [
     |--------------------------------------------------------------------------
     |
     | The default driver used when publishing events.
-    | Supported: "crontab", "database", "internal"
+    | Supported: "crontab", "database", "internal", "symfony"
     |
     */
     'driver' => env('SCHEDULER_DRIVER', 'crontab'),
