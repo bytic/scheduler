@@ -34,7 +34,8 @@ Things to know:
 - Keep exactly one worker running, with systemd or Supervisor for example. Two workers run each event twice.
 - The worker runs one event at a time, and waits until it ends.
 - Events that are due while no worker runs are missed.
-- Restart the worker after you change `scheduler.php`.
+- Restart the worker after you change `scheduler.php`. The cached events are renewed then. Clear the cache after a change
+  to another file that `scheduler.php` includes.
 - An event for one moment (`runOnce()`) keeps using the driver `database`.
 - Pausing, callbacks and pingers work as with the other drivers. An event that ends with an error is reported by the
   worker.

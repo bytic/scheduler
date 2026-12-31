@@ -65,4 +65,28 @@ class CacheLoaderTest extends AbstractTest
             array_map($describe, $scheduler->getEvents()->all())
         );
     }
+
+    public function test_changedFileIsLoadedAgain()
+    {
+        $folder = sys_get_temp_dir() . '/' . uniqid('scheduler');
+        mkdir($folder);
+        $file = $folder . '/scheduler.php';
+        Helper::setBasePath($folder);
+
+        try {
+            file_put_contents($file, '<?php $scheduler->command("one");');
+            self::assertCount(1, (new Scheduler())->getEvents()->all());
+
+            // The cache is used while the file stays the same
+            self::assertTrue(CacheLoader::loadEvents(new Scheduler()));
+
+            file_put_contents($file, '<?php $scheduler->command("one"); $scheduler->command("two");');
+            self::assertFalse(CacheLoader::loadEvents(new Scheduler()));
+            self::assertCount(2, (new Scheduler())->getEvents()->all());
+        } finally {
+            Helper::setBasePath(TEST_FIXTURE_PATH);
+            unlink($file);
+            rmdir($folder);
+        }
+    }
 }
