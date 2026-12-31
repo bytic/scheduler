@@ -84,7 +84,7 @@ class CacheLoader
      */
     protected function dataCacheKey($key = null): string
     {
-        return Str::slug(__CLASS__).$key;
+        return Str::slug(__CLASS__) . $key;
     }
 
     /**
