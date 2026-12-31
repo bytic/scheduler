@@ -39,6 +39,7 @@ class CrontabDriverTest extends AbstractTest
      * @param $content
      * @dataProvider data_generateContentForEvent
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('data_generateContentForEvent')]
     public function test_generateContentForEvent(Event $event, $content)
     {
         $this->loadConfig();
@@ -54,7 +55,7 @@ class CrontabDriverTest extends AbstractTest
     /**
      * @return array
      */
-    public function data_generateContentForEvent()
+    public static function data_generateContentForEvent()
     {
         $byticPath =  Helper::normalizePath(TEST_FIXTURE_PATH, 'vendor', 'bin', 'bytic');
         return [
