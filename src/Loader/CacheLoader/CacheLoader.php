@@ -3,6 +3,7 @@
 namespace Bytic\Scheduler\Loader\CacheLoader;
 
 use Bytic\Scheduler\Events\EventCollection;
+use Bytic\Scheduler\Loader\FileLoader\FileDetector;
 use Bytic\Scheduler\Scheduler;
 use DateInterval;
 use Nip\Cache\Cacheable\HasCacheStore;
@@ -25,8 +26,10 @@ class CacheLoader
     public static function loadEvents(Scheduler $scheduler)
     {
         $data = static::instance()->getDataFromCache();
-        if ($data instanceof EventCollection) {
-            $scheduler->setEvents($data);
+        $events = is_array($data) ? ($data['events'] ?? null) : null;
+        // A changed scheduler.php makes the cached events outdated
+        if ($events instanceof EventCollection && $data['file'] === static::fileSignature($scheduler)) {
+            $scheduler->setEvents($events);
             return true;
         }
         return false;
@@ -37,9 +40,21 @@ class CacheLoader
      */
     public static function saveEvents(Scheduler $scheduler)
     {
-        static::instance()->saveDataToCache(
-            $scheduler->getEvents()
-        );
+        static::instance()->saveDataToCache([
+            'file' => static::fileSignature($scheduler),
+            'events' => $scheduler->getEvents(),
+        ]);
+    }
+
+    private static function fileSignature(Scheduler $scheduler): ?string
+    {
+        try {
+            $file = (new FileDetector($scheduler))->getPath();
+        } catch (\Exception $e) {
+            return null;
+        }
+
+        return $file . '|' . md5_file($file);
     }
 
     /**
@@ -60,14 +75,14 @@ class CacheLoader
     protected function saveDataToCache($data, $key = null)
     {
         /** @noinspection PhpUnhandledExceptionInspection */
-        $this->cacheStore()->set($this->dataCacheKey($key), $data,$this->dataCacheTtl($key));
+        $this->cacheStore()->set($this->dataCacheKey($key), $data, $this->dataCacheTtl($key));
     }
 
     /**
      * @param $key
      * @return string
      */
-    protected function dataCacheKey($key= null): string
+    protected function dataCacheKey($key = null): string
     {
         return Str::slug(__CLASS__).$key;
     }
@@ -76,7 +91,7 @@ class CacheLoader
      * @param null $key
      * @return DateInterval
      */
-    protected function dataCacheTtl($key= null)
+    protected function dataCacheTtl($key = null)
     {
         return DateInterval::createFromDateString('1 year');
     }
