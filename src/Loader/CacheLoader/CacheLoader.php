@@ -75,14 +75,14 @@ class CacheLoader
     protected function saveDataToCache($data, $key = null)
     {
         /** @noinspection PhpUnhandledExceptionInspection */
-        $this->cacheStore()->set($this->dataCacheKey($key), $data,$this->dataCacheTtl($key));
+        $this->cacheStore()->set($this->dataCacheKey($key), $data, $this->dataCacheTtl($key));
     }
 
     /**
      * @param $key
      * @return string
      */
-    protected function dataCacheKey($key= null): string
+    protected function dataCacheKey($key = null): string
     {
         return Str::slug(__CLASS__).$key;
     }
@@ -91,7 +91,7 @@ class CacheLoader
      * @param null $key
      * @return DateInterval
      */
-    protected function dataCacheTtl($key= null)
+    protected function dataCacheTtl($key = null)
     {
         return DateInterval::createFromDateString('1 year');
     }
